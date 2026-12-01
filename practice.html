@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recall</title>
+      <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+    
+    <main class="layout">
+
+     <div class="left">
+     <section class="add-section">
+     <h2>Add Question</h2>
+     <label for="questionInput">Question</label>
+     <input id="questionInput" placeholder="What would you like to remember?">
+     <label for="answerInput">Answer</label>
+     <input id="answerInput" placeholder="The answer goes here">
+     <button id="addBtn">Add</button>
+    </section>
+    
+    <section class="list section">
+        <div class="list-head">
+            <h2>Question list</h2>
+            <span id="count" class="badge">0 cards</span>
+        </div>
+            <ul id="questionList"></ul>
+    </section>
+     </div>
+      <div class="right">
+      <div class="card" id="card">
+        <div class="card-inner">
+          <div class="card-face card-front" id="cardFront"></div>
+          <div class="card-face card-back" id="cardBack"></div>
+        </div>
+      </div>
+
+      <div class="buttons hidden" id="answerButtons">
+        <button id="knowBtn">Know it</button>
+        <button id="noIdeaBtn">No idea</button>
+      </div>
+
+      <p id="score">Known: 0 | Not known: 0</p>
+    </div>
+    </main>
+</body>
+</html>
