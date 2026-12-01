@@ -1,0 +1,394 @@
+/* ── CSS CUSTOM PROPERTIES ──────────────────────────────────────
+   Define your colours and any repeated values here once as
+   "variables", then use var(--name) everywhere else in this file.
+   Changing a colour here updates it across the whole app.         */
+:root {
+  --color-bg: #F5F3FF;
+  --color-primary: #24163F;
+  --color-accent: #594779;
+
+  --card-width: 340px;
+  --card-height: 400px;
+}
+
+body {
+  font-family: sans-serif;
+  background: linear-gradient(
+    135deg,
+    #F5F3FF,
+    #DDD6FE,
+    #DBEAFE
+  );
+  min-height: 100vh;
+  color: #24163F;
+}
+
+
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+/* TODO: style your header, main content area, views, etc. */
+
+h1{
+  text-align: center;
+  font-size: 42px;
+  color: var(--color-primary);
+  padding: 40px 0px 10px 0px;
+}
+
+h2{
+  text-align: center;
+  font-size: 24px;
+  color: var(--color-accent);
+  padding: 10px 0px 40px 0px;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 416px;
+  height: 480px;
+  perspective: 1000px; /* Remove this if you don't want the 3D effect */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
+}
+
+.flip-card-front {background: linear-gradient(135deg, #4B5CB8, #603987);
+  color: #FFFFFF;
+  border-radius: 16px;            
+  color: #FFFFFF;
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #39275F, #254A80);
+  color: #FFFFFF;
+  border-radius: 16px;
+  transform: rotateY(180deg);
+ }
+
+.flip-card-front, .flip-card-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.add-button {
+    display: flex;
+    height: 48px;
+    width: 48px;
+height: 48px;
+padding: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+
+    border-radius: 9999px;
+
+    background: linear-gradient(
+        90deg,
+        oklch(62.7% 0.265 303.9deg) 0%,
+        oklch(65.6% 0.241 354.308deg) 100%
+    );
+
+    box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.add-button:hover {
+    filter: brightness(1.1);
+}
+
+
+.shuffle-button {
+    display: flex;
+    height: 48px;
+    width: 48px;
+height: 48px;
+padding: 0;
+
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    align-self: stretch;
+
+    border-radius: 9999px;
+
+    background: linear-gradient(
+        90deg,
+        oklch(62.7% 0.265 303.9deg) 0%,
+        oklch(65.6% 0.241 354.308deg) 100%
+    );
+
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Shuffle icon */
+.shuffle-button i {
+    color: #ffffff;
+}
+
+/* Hover effect */
+.shuffle-button:hover {
+    filter: brightness(1.1);
+}
+
+.group-button {
+    display: flex;
+    height: 48px;
+    width: 48px;
+height: 48px;
+padding: 0;
+
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    align-self: stretch;
+
+    border-radius: 9999px;
+
+    background: linear-gradient(
+        90deg,
+        oklch(62.7% 0.265 303.9deg) 0%,
+        oklch(65.6% 0.241 354.308deg) 100%
+    );
+
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Shuffle icon */
+.group-button i {
+    color: #ffffff;
+}
+
+/* Hover effect */
+.group-button:hover {
+    filter: brightness(1.1);
+}
+
+.button-frame {
+    display: flex;
+    width: 48px;
+    height: 192px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    box-sizing: border-box;
+
+    position: fixed;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+/* Know it button */
+.know-button {
+    display: flex;
+    width: 184px;
+    height: 56px;
+    padding: 8px 16px;
+
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    box-sizing: border-box;
+
+    border-radius: 16px;
+    border: 1.6px solid oklab(72.3% -0.1889 0.1109 / 0.3);
+
+    background: oklab(72.3% -0.1889 0.1109 / 0.2);
+
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+}
+
+/* Know it icon */
+.know-button i {
+    display: flex;
+    width: 32px;
+    height: 32px;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 9999px;
+    background: oklch(72.3% 0.219 149.579deg);
+
+    color: white;
+    font-size: 16px;
+}
+
+.know-button span {
+    color: #00C950;
+    text-align: center;
+    font-family: "SF Pro", sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.15px;
+}
+
+.no-idea-button {
+    display: flex;
+    width: 184px;
+    height: 56px;
+    padding: 8px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+
+    border-radius: 16px;
+    border: 1.6px solid oklab(63.7% 0.2142 0.1014 / 0.3);
+    background: oklab(63.7% 0.2142 0.1014 / 0.2);
+    backdrop-filter: blur(8px);
+
+    cursor: pointer;
+}
+
+.no-idea-button i {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 9999px;
+    background: oklch(63.7% 0.237 25.331deg);
+    color: white;
+    font-size: 16px;
+}
+
+.no-idea-button span {
+    color: #FB2C36;
+    text-align: center;
+    font-family: "SF Pro", sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.15px;
+}
+.answer-frame {
+    display: inline-flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.know-button:hover {
+    background: oklab(72.3% -0.1889 0.1109 / 0.4);
+}
+
+.no-idea-button:hover {
+    background: oklab(63.7% 0.2142 0.1014 / 0.4);
+}
+/* ── CARD LIST (manage view) ─────────────────────────────────── */
+/* TODO: style the list of cards and the "add card" form */
+
+
+
+/* ── THE FLASHCARD (study view) ─────────────────────────────── */
+/*
+   The flip animation is pure CSS — JavaScript only adds or removes
+   a class (e.g. "flipped") on the card element.
+
+
+   A flippable card needs three layers:
+
+     .card         sets the width, height, and perspective
+     .card-inner   the element that actually rotates (transform)
+     .card-front   the question side
+     .card-back    the answer side (hidden by default)
+
+   The key CSS properties to research:
+     - transform-style: preserve-3d
+     - backface-visibility: hidden
+     - transform: rotateY(...)
+     - perspective
+
+   Search: "CSS 3D card flip" for examples and explanations.
+*/
+
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+/* TODO */
+
+
+/* ── RESPONSIVE DESIGN ──────────────────────────────────────── */
+/*
+   Use @media queries so the layout works on small screens too.
+
+   "Mobile-first" means you write styles for small screens first,
+   then use @media (min-width: ...) to adjust for wider screens:
+
+   @media (min-width: 600px) {
+     // styles that only apply on wider screens
+   }
+*/

@@ -2,352 +2,321 @@
    Define your colours and any repeated values here once as
    "variables", then use var(--name) everywhere else in this file.
    Changing a colour here updates it across the whole app.         */
+ /* ========== COLORS (change them here) ========== */
 :root {
-  --color-bg: #F5F3FF;
-  --color-primary: #24163F;
-  --color-accent: #594779;
+  --dark-green: #0c5537;
+  --light-green: #cfeed5;
+  --very-light-green: #f1f9f2;
+  --grey-box: #f5f8f5;
+  --line: #dbe4dd;
+  --text: #1e2d25;
+  --soft-text: #607067;
+}
 
-  --card-width: 340px;
-  --card-height: 400px;
+/* ========== PAGE ========== */
+* {
+  box-sizing: border-box;   /* padding stays inside the width */
 }
 
 body {
-  font-family: sans-serif;
-  background: linear-gradient(
-    135deg,
-    #F5F3FF,
-    #DDD6FE,
-    #DBEAFE
-  );
-  min-height: 100vh;
-  color: #24163F;
+  margin: 0;                /* no space around the page */
+  height: 100vh;            /* page is exactly as tall as the window */
+  display: flex;             /* to divide page in rows */
+  flex-direction: column;   /* title bar on top, the rest under it */
+  font-family: Arial, sans-serif;
+  color: var(--text);
 }
 
+/* ========== TITLE BAR ========== */
+header.game-title {
+  height: 96px;
+  padding: 0 48px;          /* 0 is the top and bottom padding, 48px is the left and right padding. */
+  display: flex;
+  align-items: center;      /* center things vertically */
+  gap: 16px;                /* space between the icon and the text */
+  border-bottom: 1px solid var(--line);
+}
 
+.icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;            /*centers the drawing horizontally*/
+  background: var(--light-green);
+  color: var(--dark-green);
+  border-radius: 12px;
+}
 
-/* ── RESET ──────────────────────────────────────────────────── */
-*, *::before, *::after {
-  box-sizing: border-box;
+.icon svg {
+  width: 26px;              /* the icon needs a size, or it becomes huge */
+  height: 26px;
+}
+
+/*the container including game title and its text*/
+.content {         
+  display: flex;      
+  align-items: center;
+  gap: 24px;
+}
+
+.content h1 {
+  margin: 0;            /*removes the space outside the element, on all four sides (top, right, bottom, left).*/
+  font-size: 32px;
+}
+
+.content p {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);   /* thin line before the tagline */
+  color: var(--soft-text);
+}
+
+/* ========== TWO COLUMNS ========== */
+.layout {
+  flex: 1;                  /* fill all the space under the title bar */
+  display: flex;            /* left and right side by side */
+  min-height: 0;
+}
+
+/* ========== LEFT SIDE ========== */
+.left {
+  width: 40%;
+  display: flex;
+  flex-direction: column;   /* top and bottom parts stacked */
+  border-right: 1px solid var(--line);
+}
+
+/* both parts get "flex: 1" = each one takes half the height */
+.add-section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;         /* no scrollbar: this part has a fixed height */
+  padding: 2.5vh 45px;      /* vh = % of window height, so it shrinks on small screens */
+  border-bottom: 1px solid var(--line);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;         /* scroll if there are many questions */
+  padding: 24px 45px;
+}
+
+/* ----- Add form ----- */
+.add-section h2 {
+  margin: 0 0 3vh;               /* gap under the heading */
+  font-size: min(3.4vh, 20px);   /* the smaller of the two: never bigger than 20px */
+}
+
+.add-section label {
+  display: block;
+  margin-bottom: 0.8vh;
+  font-size: min(2.1vh, 15px);
+  font-weight: bold;
+}
+
+.add-section input {
+  display: block;
+  width: 100%;
+  height: min(6.5vh, 50px);
+  margin-bottom: 2vh;
+  padding: 0 16px;
+  font-size: min(2.4vh, 16px);
+  background: var(--grey-box);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.add-section button {
+  width: 100%;
+  height: min(6.5vh, 52px);
+  font-size: min(2.6vh, 18px);
+  font-weight: bold;
+  color: white;
+  background: var(--dark-green);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+ 
+}
+
+.add-section button:hover {
+  background: #094529;              /* darker green when the mouse is over it */
+}
+
+/* ----- Question list ----- */
+.list-head {
+  display: flex;
+  justify-content: space-between;   /* title left, badge right */
+  align-items: center;
+  margin-bottom: 20px;              /* gap under the heading row */
+}
+
+.list-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.badge {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--soft-text);
+  background: var(--grey-box);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.list ul {
   margin: 0;
   padding: 0;
+  list-style: none;         /* remove the bullet points */
 }
 
-
-
-/* ── LAYOUT ─────────────────────────────────────────────────── */
-/* TODO: style your header, main content area, views, etc. */
-
-h1{
-  text-align: center;
-  font-size: 42px;
-  color: var(--color-primary);
-  padding: 40px 0px 10px 0px;
+.list li {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;      /* space between questions */
+  padding: 16px;
+  background: var(--very-light-green);
+  border: 1px solid var(--light-green);
+  border-radius: 10px;
 }
 
-h2{
-  text-align: center;
-  font-size: 24px;
-  color: var(--color-accent);
-  padding: 10px 0px 40px 0px;
+.list li div {
+  flex: 1;                  /* text takes the free space, pushes the trash right */
 }
 
-.flip-card {
-  background-color: transparent;
-  width: 416px;
-  height: 480px;
-  perspective: 1000px; /* Remove this if you don't want the 3D effect */
-  align-items: center;
-  justify-content: center;
+.num {
+  font-size: 12px;
+  color: var(--soft-text);
+}
+
+.q-text {
+  font-weight: bold;
+}
+
+.a-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--soft-text);
+}
+
+.del {
+  height: 30px;             /* the trash button */
+  color: var(--soft-text);
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
+/* ========== RIGHT SIDE ========== */
+.right {
+  flex: 1;                  /* takes the rest of the width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* center horizontally */
+  justify-content: center;  /* center vertically */
+  gap: 24px;
+  padding: 46px;
+  background: var(--very-light-green);
+}
 
-.flip-card-inner {
+/* ========== FLIP CARD ==========
+   Flip code taken from your other file (flip-card), using the class
+   names of THIS html:
+     .card        = .flip-card         (size + perspective)
+     .card-inner  = .flip-card-inner   (the part that turns)
+     .card-front  = .flip-card-front   (question side)
+     .card-back   = .flip-card-back    (answer side)
+   script.js adds the class "flipped" to .card when you click it. */
+
+.card {
+  background-color: transparent;
+  width: 100%;
+  max-width: 675px;
+  height: 387px;
+  perspective: 1000px;              /* the 3D effect */
+  cursor: pointer;
+}
+
+.card-inner {
   position: relative;
   width: 100%;
   height: 100%;
   text-align: center;
-  transition: transform 0.8s;
+  transition: transform 0.8s;       /* the flip takes 0.8 seconds */
   transform-style: preserve-3d;
 }
 
-
-.flip-card.flipped .flip-card-inner {
+/* clicking adds "flipped" and the box turns around */
+.card.flipped .card-inner {
   transform: rotateY(180deg);
 }
 
-.flip-card-front, .flip-card-back {
+/* front and back sit on top of each other, both hide their back side */
+.card-face {
   position: absolute;
   width: 100%;
   height: 100%;
-  -webkit-backface-visibility: hidden; /* Safari */
-  backface-visibility: hidden;
-}
-
-.flip-card-front {background: linear-gradient(135deg, #4B5CB8, #603987);
-  color: #FFFFFF;
-  border-radius: 16px;            
-  color: #FFFFFF;
-}
-
-.flip-card-back {
-  background: linear-gradient(135deg, #39275F, #254A80);
-  color: #FFFFFF;
-  border-radius: 16px;
-  transform: rotateY(180deg);
- }
-
-.flip-card-front, .flip-card-back {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 32px;
+  font-size: 30px;
   text-align: center;
+  border-radius: 14px;
+  -webkit-backface-visibility: hidden;  /* Safari */
+  backface-visibility: hidden;
 }
 
-.add-button {
-    display: flex;
-    height: 48px;
-    width: 48px;
-height: 48px;
-padding: 0;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    align-self: stretch;
-
-    border-radius: 9999px;
-
-    background: linear-gradient(
-        90deg,
-        oklch(62.7% 0.265 303.9deg) 0%,
-        oklch(65.6% 0.241 354.308deg) 100%
-    );
-
-    box-shadow:
-        0 10px 15px -3px rgb(0 0 0 / 0.1),
-        0 4px 6px -4px rgb(0 0 0 / 0.1);
-
-    border: none;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
+/* question side */
+.card-front {
+  background: var(--light-green);
 }
 
-/* Hover effect */
-.add-button:hover {
-    filter: brightness(1.1);
+/* answer side: starts turned around */
+.card-back {
+  color: white;
+  background: var(--dark-green);
+  transform: rotateY(180deg);
 }
 
-
-.shuffle-button {
-    display: flex;
-    height: 48px;
-    width: 48px;
-height: 48px;
-padding: 0;
-
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    align-self: stretch;
-
-    border-radius: 9999px;
-
-    background: linear-gradient(
-        90deg,
-        oklch(62.7% 0.265 303.9deg) 0%,
-        oklch(65.6% 0.241 354.308deg) 100%
-    );
-
-    box-shadow:
-        0 10px 15px -3px rgba(0, 0, 0, 0.1),
-        0 4px 6px -4px rgba(0, 0, 0, 0.1);
-
-    border: none;
-    color: #ffffff;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* Shuffle icon */
-.shuffle-button i {
-    color: #ffffff;
-}
-
-/* Hover effect */
-.shuffle-button:hover {
-    filter: brightness(1.1);
-}
-
-.group-button {
-    display: flex;
-    height: 48px;
-    width: 48px;
-height: 48px;
-padding: 0;
-
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    align-self: stretch;
-
-    border-radius: 9999px;
-
-    background: linear-gradient(
-        90deg,
-        oklch(62.7% 0.265 303.9deg) 0%,
-        oklch(65.6% 0.241 354.308deg) 100%
-    );
-
-    box-shadow:
-        0 10px 15px -3px rgba(0, 0, 0, 0.1),
-        0 4px 6px -4px rgba(0, 0, 0, 0.1);
-
-    border: none;
-    color: #ffffff;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* Shuffle icon */
-.group-button i {
-    color: #ffffff;
-}
-
-/* Hover effect */
-.group-button:hover {
-    filter: brightness(1.1);
-}
-
-.button-frame {
-    display: flex;
-    width: 48px;
-    height: 192px;
-
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-
-    box-sizing: border-box;
-
-    position: fixed;
-    right: 60px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-.card-container {
+/* ========== BUTTONS AND SCORE ========== */
+.buttons {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
+  gap: 16px;
 }
 
-/* Know it button */
-.know-button {
-    display: flex;
-    width: 184px;
-    height: 56px;
-    padding: 8px 16px;
-
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    box-sizing: border-box;
-
-    border-radius: 16px;
-    border: 1.6px solid oklab(72.3% -0.1889 0.1109 / 0.3);
-
-    background: oklab(72.3% -0.1889 0.1109 / 0.2);
-
-    backdrop-filter: blur(8px);
-    cursor: pointer;
+.hidden {
+  display: none;
 }
 
-/* Know it icon */
-.know-button i {
-    display: flex;
-    width: 32px;
-    height: 32px;
-
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 9999px;
-    background: oklch(72.3% 0.219 149.579deg);
-
-    color: white;
-    font-size: 16px;
+.buttons button {
+  width: 170px;
+  height: 52px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.know-button span {
-    color: #00C950;
-    text-align: center;
-    font-family: "SF Pro", sans-serif;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 20px;
-    letter-spacing: -0.15px;
+#knowBtn {
+  color: white;
+  background: var(--dark-green);
+  border: none;
 }
 
-.no-idea-button {
-    display: flex;
-    width: 184px;
-    height: 56px;
-    padding: 8px 16px;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-
-    border-radius: 16px;
-    border: 1.6px solid oklab(63.7% 0.2142 0.1014 / 0.3);
-    background: oklab(63.7% 0.2142 0.1014 / 0.2);
-    backdrop-filter: blur(8px);
-
-    cursor: pointer;
+#noIdeaBtn {
+  color: var(--dark-green);
+  background: white;
+  border: 2px solid var(--dark-green);
 }
 
-.no-idea-button i {
-    display: flex;
-    width: 32px;
-    height: 32px;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 9999px;
-    background: oklch(63.7% 0.237 25.331deg);
-    color: white;
-    font-size: 16px;
-}
-
-.no-idea-button span {
-    color: #FB2C36;
-    text-align: center;
-    font-family: "SF Pro", sans-serif;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 20px;
-    letter-spacing: -0.15px;
-}
-.answer-frame {
-    display: inline-flex;
-    align-items: center;
-    gap: 48px;
-}
-
-.know-button:hover {
-    background: oklab(72.3% -0.1889 0.1109 / 0.4);
-}
-
-.no-idea-button:hover {
-    background: oklab(63.7% 0.2142 0.1014 / 0.4);
+#score {
+  margin: 0;
+  color: var(--soft-text);
 }
 /* ── CARD LIST (manage view) ─────────────────────────────────── */
 /* TODO: style the list of cards and the "add card" form */
