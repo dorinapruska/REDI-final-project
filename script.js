@@ -46,6 +46,7 @@ function addCard() {
     answerInput.value = "";
 }
 
+addBtn.addEventListener("click", addCard);
 
 
 
