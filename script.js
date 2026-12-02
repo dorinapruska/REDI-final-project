@@ -1,138 +1,242 @@
 console.log("Flashcard app loaded");
 
-// ── YOUR DATA ────────────────────────────────────────────────────
-//
-// A deck is an array of card objects. A card might look like:
-//
-//   { id: 1, question: "What is a variable?", answer: "A named container for a value." }
-//
-// Your team decides the exact shape — agree on it before anyone
-// writes code that creates or reads cards.
+// Array that stores all flashcards
+let deck = [];
 
-let cards = [];
+// Study session variables
+let studyDeck = [];
+let currentIndex = 0;
+let known = 0;
+let notKnown = 0;
 
+// Get HTML elements
+const questionInput = document.getElementById("questionInput");
+const answerInput = document.getElementById("answerInput");
+const addBtn = document.getElementById("addBtn");
+const questionList = document.getElementById("questionList");
+const count = document.getElementById("count");
 
-// ── ADDING A CARD ────────────────────────────────────────────────
-//
-// When the user submits the "add card" form, you need to:
-//   1. Read the question and answer values from the form inputs
-//   2. Create a new card object and push it into the cards array
-//   3. Save the updated deck (research: how to persist data in the browser)
-//   4. Update the card list on screen so it reflects the change
+// Study session HTML elements
+const card = document.getElementById("card");
+const cardFront = document.getElementById("cardFront");
+const cardBack = document.getElementById("cardBack");
+const answerButtons = document.getElementById("answerButtons");
+const knowBtn = document.getElementById("knowBtn");
+const noIdeaBtn = document.getElementById("noIdeaBtn");
+const score = document.getElementById("score");
 
-function addCard(question, answer) {
-  // TODO
+// Add a new card to the deck
+function addCard() {
+
+    const question = questionInput.value.trim();
+    const answer = answerInput.value.trim();
+
+    // Check that both inputs are filled in
+    if (question === "" || answer === "") {
+        alert("Please enter a question and an answer.");
+        return;
+    }
+
+    // Create a card object
+    const newCard = {
+        id: Date.now(),
+        question: question,
+        answer: answer
+    };
+
+    // Add the card to the array
+    deck.push(newCard);
+    renderCardList();
+
+    // Check the array in the console
+    console.log(deck);
+
+    // Clear the input fields
+    questionInput.value = "";
+    answerInput.value = "";
 }
 
-
-// ── SHOWING CARDS ON SCREEN ──────────────────────────────────────
-//
-// After any change to the cards array (add, delete), re-render the
-// list so what's on screen matches what's in memory.
-// Tip: clear the list element first, then loop through cards and
-// add a new <li> for each one.
-
+// Display all cards in the question list
 function renderCardList() {
-  // TODO
+
+    // Clear the existing list
+    questionList.innerHTML = "";
+
+    // Go through every card in the deck
+    deck.forEach(function(item, index) {
+
+        const li = document.createElement("li");
+
+        const number = document.createElement("span");
+        number.className = "num";
+        number.textContent = index + 1;
+
+        const content = document.createElement("div");
+
+        const question = document.createElement("div");
+        question.className = "q-text";
+        question.textContent = item.question;
+
+        const answer = document.createElement("div");
+        answer.className = "a-text";
+        answer.textContent = item.answer;
+
+        content.appendChild(question);
+        content.appendChild(answer);
+
+        li.appendChild(number);
+        li.appendChild(content);
+
+        questionList.appendChild(li);
+    });
+
+    // Update the number of cards
+    count.textContent = deck.length + " cards";
 }
 
-
-// ── DELETING A CARD ──────────────────────────────────────────────
-
-function deleteCard(id) {
-  // TODO: remove the card with this id from the cards array,
-  //       save, and re-render
-}
-
-
-// ── STARTING A STUDY SESSION ─────────────────────────────────────
-//
-// Before studying you'll want to:
-//   1. Shuffle a copy of the deck (research a fair shuffle algorithm)
-//   2. Switch the visible view from "manage" to "study"
-//   3. Show the first card
-
+// Start a new study session
 function startStudy() {
-  // TODO
+
+    if (deck.length === 0) {
+        alert("Add some flashcards first!");
+        return;
+    }
+
+    // Create a copy of the original deck
+    studyDeck = [...deck];
+
+    // Shuffle the flashcards
+    for (let i = studyDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        const temp = studyDeck[i];
+        studyDeck[i] = studyDeck[j];
+        studyDeck[j] = temp;
+    }
+
+    // Reset the study session
+    currentIndex = 0;
+    known = 0;
+    notKnown = 0;
+
+    score.textContent = "Known: 0 | Not known: 0";
+
+    showCard();
 }
 
+// Display the current flashcard
+function showCard() {
 
-// ── SHOWING A CARD ───────────────────────────────────────────────
+    const currentCard = studyDeck[currentIndex];
 
-function showCard(card) {
-  // TODO: put the question text into the card element on screen,
-  //       and make sure the card starts un-flipped (showing question)
+    // Reset the card to the question side
+    card.classList.remove("flipped");
+
+    // Display the question and answer
+    cardFront.textContent = currentCard.question;
+    cardBack.textContent = currentCard.answer;
+
+    // Hide the answer buttons
+    answerButtons.classList.add("hidden");
 }
 
-
-// ── FLIPPING A CARD ──────────────────────────────────────────────
-//
-// The flip animation is handled entirely by CSS — see styles.css.
-// All JavaScript needs to do here is toggle a CSS class.
-//
-//   cardElement.classList.toggle("flipped")
-//
-// Write the CSS first, then call this when the user clicks the card.
-
+// Flip the flashcard
 function flipCard() {
-  const card = document.querySelector(".flip-card");
-  card.classList.toggle("flipped");
+
+    if (studyDeck.length === 0) {
+        return;
+    }
+
+    card.classList.toggle("flipped");
+
+    if (card.classList.contains("flipped")) {
+        answerButtons.classList.remove("hidden");
+    } else {
+        answerButtons.classList.add("hidden");
+    }
 }
 
+// Move to the next flashcard
+function nextCard(isKnown) {
 
-// ── MOVING TO THE NEXT CARD ──────────────────────────────────────
+    if (currentIndex >= studyDeck.length) {
+        return;
+    }
 
-function nextCard() {
-  // TODO: advance to the next card in the shuffled session,
-  //       or end the session if there are no more cards
+    if (isKnown === true) {
+        known++;
+    } else {
+        notKnown++;
+    }
+
+    // Update the score
+    score.textContent =
+        "Known: " + known + " | Not known: " + notKnown;
+
+    // Move to the next card
+    currentIndex++;
+
+    if (currentIndex >= studyDeck.length) {
+        showEndScreen();
+    } else {
+        showCard();
+    }
 }
 
+// Finish the study session
+function showEndScreen() {
 
-// ── SAVING AND LOADING ───────────────────────────────────────────
-//
-// Cards should survive a page refresh.
-// Research the browser APIs available for storing data locally.
-// You'll need to convert your cards array to a string to store it,
-// and parse it back into an array when loading.
+    alert(
+        "Study session complete!\n" +
+        "Known: " + known + "\n" +
+        "Not known: " + notKnown
+    );
 
-function saveDeck() {
-  // TODO
+    card.classList.remove("flipped");
+    cardFront.textContent = "Study session complete!";
+    cardBack.textContent = "";
+    answerButtons.classList.add("hidden");
+
+    studyDeck = [];
 }
 
-function loadDeck() {
-  // TODO: load saved cards on startup, or start with an empty array
-}
-
-
-// ── EXPORT ───────────────────────────────────────────────────────
-//
-// Research: "trigger file download from JavaScript"
-// Hint: look up Blob and URL.createObjectURL
-
+// Export the flashcards as a JSON file
 function exportDeck() {
-  // TODO
+
+    const json = JSON.stringify(deck, null, 2);
+
+    const blob = new Blob([json], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "recall-deck.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
 }
 
+// Make the Add button work
+addBtn.addEventListener("click", addCard);
 
-// ── EVENT LISTENERS ──────────────────────────────────────────────
-//
-// Wire up your functions to the DOM here.
-// DOMContentLoaded fires once the HTML is fully parsed — a safe
-// place to do any setup that reads or writes to the page.
+card.addEventListener("click", flipCard);
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  loadDeck();
-
-  // Once you have a form in your HTML, attach a submit listener:
-  //
-  // document.getElementById("add-form").addEventListener("submit", function (e) {
-  //   e.preventDefault(); // stops the page from refreshing
-  //   const question = document.getElementById("question-input").value.trim();
-  //   const answer   = document.getElementById("answer-input").value.trim();
-  //   addCard(question, answer);
-  // });
-
-  // Attach other listeners here as you build more features...
-
+knowBtn.addEventListener("click", function() {
+    nextCard(true);
 });
+
+noIdeaBtn.addEventListener("click", function() {
+    nextCard(false);
+});
+document.getElementById("startBtn")
+    .addEventListener("click", startStudy);
+
+document.getElementById("exportBtn")
+    .addEventListener("click", exportDeck);
