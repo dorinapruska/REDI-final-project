@@ -1,104 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recall</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recall</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <header class="game-title">
+
+    <!-- ========== HEADER ========== -->
+
+    <header class="game-title">
+
         <div class="icon">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z" />
-</svg>
-</div>
-<div class="content">
-    <h1 class="game-title">RECALL</h1>
-    <p>A little practice. A lot remembered.</p>
-</div>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z" />
+            </svg>
+        </div>
+
+        <div class="content">
+            <h1 class="game-title">RECALL</h1>
+            <p>A little practice. A lot remembered.</p>
+        </div>
+
     </header>
-     <main class="layout">
 
-     <div class="left" id="manageView">
-     <section class="add-section">
-     <h2>Add Question</h2>
-     <label for="questionInput">Question</label>
-     <input id="questionInput" placeholder="What would you like to remember?">
-     <label for="answerInput">Answer</label>
-     <input id="answerInput" placeholder="The answer goes here">
-     <button id="addBtn">Add</button>
-    </section>
-    
-    <section class="list section">
-        <div class="list-head">
-            <h2>Question list</h2>
-            <span id="count" class="badge">0 cards</span>
+
+    <!-- ========== MAIN SPLIT-SCREEN LAYOUT ========== -->
+
+    <main class="layout">
+
+        <!-- ========== LEFT SIDE: MANAGE DECK ========== -->
+
+        <div class="left" id="manageView">
+
+            <!-- Add a question -->
+
+            <section class="add-section">
+
+                <h2>Add Question</h2>
+
+                <label for="questionInput">Question</label>
+
+                <input
+                    id="questionInput"
+                    placeholder="What would you like to remember?"
+                >
+
+                <label for="answerInput">Answer</label>
+
+                <input
+                    id="answerInput"
+                    placeholder="The answer goes here"
+                >
+
+                <button id="addBtn">Add</button>
+
+            </section>
+
+
+            <!-- Question list -->
+
+            <section class="list section">
+
+                <div class="list-head">
+
+                    <h2>Question list</h2>
+
+                    <span id="count" class="badge">
+                        0 cards
+                    </span>
+
+                </div>
+
+                <ul id="questionList"></ul>
+
+
+                <!-- Deck buttons -->
+
+                <div class="deck-buttons">
+
+                    <button id="startBtn">
+                        Start Studying
+                    </button>
+
+                    <button id="exportBtn">
+                        Export Deck
+                    </button>
+
+                </div>
+
+            </section>
+
         </div>
-            <ul id="questionList"></ul>
-        <div class="deck-buttons">
-            <button id="startBtn">Start Studying</button>
-            <button id="exportBtn">Export Deck</button>
-</div>
-    </section>
-     </div>
-    <div class="right" id="studyView">
-        <p id="progress" class="progress">Card 0 of 0</p>
-      <div class="card" id="card">
-        <div class="card-inner">
-          <div class="card-face card-front" id="cardFront"></div>
-          <div class="card-face card-back" id="cardBack"></div>
+
+
+        <!-- ========== RIGHT SIDE: STUDY VIEW ========== -->
+
+        <div class="right" id="studyView">
+
+            <!-- Progress counter -->
+
+            <p id="progress" class="progress">
+                Card 0 of 0
+            </p>
+
+
+            <!-- Flashcard -->
+
+            <div class="card" id="card">
+
+                <div class="card-inner">
+
+                    <!-- Question side -->
+
+                    <div
+                        class="card-face card-front"
+                        id="cardFront"
+                    ></div>
+
+                    <!-- Answer side -->
+
+                    <div
+                        class="card-face card-back"
+                        id="cardBack"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Answer buttons -->
+
+            <div class="buttons hidden" id="answerButtons">
+
+                <button id="knowBtn">
+                    Know it
+                </button>
+
+                <button id="noIdeaBtn">
+                    No idea
+                </button>
+
+            </div>
+
+
+            <!-- Study score -->
+
+            <p id="score">
+                Known: 0 | Not known: 0
+            </p>
+
         </div>
-      </div>
-
-      <div class="buttons hidden" id="answerButtons">
-        <button id="knowBtn">Know it</button>
-        <button id="noIdeaBtn">No idea</button>
-      </div>
-
-      <p id="score">Known: 0 | Not known: 0</p>
-    </div>
-
-      <dialog id="endView" class="end-screen">
-
-    <div class="end-icon">✓</div>
-
-    <h2>Study session complete!</h2>
-
-    <p>A little practice. A lot remembered.</p>
-
-    <h3 id="finalPercentage">0%</h3>
-
-    <p id="finalScore">
-        You remembered 0 out of 0 cards.
-    </p>
-
-    <div class="result-bar">
-        <div id="resultFill"></div>
-    </div>
-
-    <div class="result-stats">
-
-        <div class="stat-box">
-            <h3 id="finalKnown">0</h3>
-            <p>Known</p>
-        </div>
-
-        <div class="stat-box">
-            <h3 id="finalNotKnown">0</h3>
-            <p>Not known</p>
-        </div>
-
-    </div>
-
-    <div class="end-buttons">
-        <button id="restartBtn">Study Again</button>
-        <button id="endBackBtn">Back to Deck</button>
-    </div>
-
-</dialog>
 
     </main>
+
+
+    <!-- ========== END-SCREEN POPUP ========== -->
+
+    <dialog id="endView" class="end-screen">
+
+        <!-- Completion icon -->
+
+        <div class="end-icon">✓</div>
+
+        <h2>Study session complete!</h2>
+
+        <p>A little practice. A lot remembered.</p>
+
+
+        <!-- Final percentage and score -->
+
+        <h3 id="finalPercentage">0%</h3>
+
+        <p id="finalScore">
+            You remembered 0 out of 0 cards.
+        </p>
+
+
+        <!-- Results progress bar -->
+
+        <div class="result-bar">
+
+            <div id="resultFill"></div>
+
+        </div>
+
+
+        <!-- Study statistics -->
+
+        <div class="result-stats">
+
+            <div class="stat-box">
+
+                <h3 id="finalKnown">0</h3>
+
+                <p>Known</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3 id="finalNotKnown">0</h3>
+
+                <p>Not known</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- End-screen buttons -->
+
+        <div class="end-buttons">
+
+            <button id="restartBtn">
+                Study Again
+            </button>
+
+            <button id="endBackBtn">
+                Back to Deck
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Connect JavaScript -->
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
