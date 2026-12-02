@@ -58,9 +58,13 @@ function addCard() {
         question: question,
         answer: answer
     };
-
     // Add the card to the array
     deck.push(newCard);
+
+    // Save the updated deck
+    saveDeck();
+
+    // Display the updated deck
     renderCardList();
 
     // Check the array in the console
@@ -107,6 +111,21 @@ function renderCardList() {
 
     // Update the number of cards
     count.textContent = deck.length + " cards";
+}
+
+
+// Save flashcards in the browser
+function saveDeck() {
+    sessionStorage.setItem("recallDeck", JSON.stringify(deck));
+}
+
+// Load saved flashcards
+function loadDeck() {
+    const savedDeck = sessionStorage.getItem("recallDeck");
+
+    if (savedDeck !== null) {
+        deck = JSON.parse(savedDeck);
+    }
 }
 
 // Start a new study session
@@ -301,3 +320,7 @@ endBackBtn.addEventListener("click", function() {
     endView.close();
 
 });
+
+// Load saved flashcards when the page opens
+loadDeck();
+renderCardList();
