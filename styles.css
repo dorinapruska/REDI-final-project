@@ -2,7 +2,6 @@
    Define your colours and any repeated values here once as
    "variables", then use var(--name) everywhere else in this file.
    Changing a colour here updates it across the whole app.         */
-<<<<<<< HEAD
  /* ========== COLORS (change them here) ========== */
 :root {
   --dark-green: #0c5537;
@@ -13,17 +12,6 @@
   --text: #1e2d25;
   --soft-text: #607067;
 }
-=======
-
-.hidden {
-  display: none !important;
-}
-
-   :root {
-  --color-bg: #F5F3FF;
-  --color-primary: #24163F;
-  --color-accent: #594779;
->>>>>>> 548b00bf2a6e48e03eeed6b660eead848822edf9
 
 /* ========== PAGE ========== */
 * {
