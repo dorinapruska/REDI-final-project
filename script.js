@@ -52,6 +52,8 @@ addBtn.addEventListener("click", addCard);
 
 
 
+
+
 // ── YOUR DATA ────────────────────────────────────────────────────
 //
 // A deck is an array of card objects. A card might look like:
