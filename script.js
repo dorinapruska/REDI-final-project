@@ -1,7 +1,10 @@
 console.log("Flashcard app loaded");
 
 // Array that stores all flashcards
-let deck = [];
+// CHANGED: load the saved cards from the browser (or start empty if none are saved)
+let deck = JSON.parse(localStorage.getItem("deck")) || [];
+
+
 
 // Study session variables
 let studyDeck = [];
@@ -26,6 +29,10 @@ const knowBtn = document.getElementById("knowBtn");
 const noIdeaBtn = document.getElementById("noIdeaBtn");
 const score = document.getElementById("score");
 
+// NEW: save the deck in the browser so it stays after closing the page
+function saveDeck() {
+    localStorage.setItem("deck", JSON.stringify(deck));
+
 // Add a new card to the deck
 function addCard() {
 
@@ -45,8 +52,9 @@ function addCard() {
         answer: answer
     };
 
-    // Add the card to the array
+     // Add the card to the array
     deck.push(newCard);
+    saveDeck();            // NEW: remember the change
     renderCardList();
 
     // Check the array in the console
@@ -226,6 +234,9 @@ function exportDeck() {
 
     URL.revokeObjectURL(url);
 }
+
+// NEW: show the saved cards when the page opens
+renderCardList();
 
 // Make the Add button work
 addBtn.addEventListener("click", addCard);
