@@ -347,47 +347,83 @@ header.game-title {
   .card { height: 260px; }
   .card-face { font-size: 22px; padding: 20px; }
   .buttons button { width: 140px; }
+
+  
 }
-/* ── CARD LIST (manage view) ─────────────────────────────────── */
-/* TODO: style the list of cards and the "add card" form */
 
+/* Deck buttons layout */
+.deck-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
 
+/* Shared button styling */
+#startBtn,
+#exportBtn {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
 
-/* ── THE FLASHCARD (study view) ─────────────────────────────── */
-/*
-   The flip animation is pure CSS — JavaScript only adds or removes
-   a class (e.g. "flipped") on the card element.
+/* Start Studying button */
+#startBtn {
+    background-color: #0c5537;
+    color: white;
+    border: 2px solid #0c5537;
+}
 
+#startBtn:hover {
+    background-color: #083d28;
+    border-color: #083d28;
+}
 
-   A flippable card needs three layers:
+/* Export Deck button */
+#exportBtn {
+    background-color: white;
+    color: #0c5537;
+    border: 2px solid #0c5537;
+}
 
-     .card         sets the width, height, and perspective
-     .card-inner   the element that actually rotates (transform)
-     .card-front   the question side
-     .card-back    the answer side (hidden by default)
+#exportBtn:hover {
+    background-color: #cfeed5;
+}
 
-   The key CSS properties to research:
-     - transform-style: preserve-3d
-     - backface-visibility: hidden
-     - transform: rotateY(...)
-     - perspective
+/* Disabled button */
+#startBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+@media (max-width: 600px) {
+    .deck-buttons {
+        flex-direction: column;
+    }
+}
 
-   Search: "CSS 3D card flip" for examples and explanations.
-*/
+.card-face {
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
 
+.q-text,
+.a-text {
+    overflow-wrap: anywhere;
+}
 
-/* ── BUTTONS ────────────────────────────────────────────────── */
-/* TODO */
+@media (max-width: 400px) {
+    .buttons {
+        width: 100%;
+    }
 
-
-/* ── RESPONSIVE DESIGN ──────────────────────────────────────── */
-/*
-   Use @media queries so the layout works on small screens too.
-
-   "Mobile-first" means you write styles for small screens first,
-   then use @media (min-width: ...) to adjust for wider screens:
-
-   @media (min-width: 600px) {
-     // styles that only apply on wider screens
-   }
-*/
+    .buttons button {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        font-size: 15px;
+    }
+}
