@@ -45,7 +45,7 @@ const endBackBtn = document.getElementById("endBackBtn");
 
 // NEW: save the deck in the browser so it stays after closing the page
 function saveDeck() {
-    localStorage.setItem("deck", JSON.stringify(deck));
+    localStorage.setItem("deck", JSON.stringify(deck)); }
 
 // Add a new card to the deck
 function addCard() {
