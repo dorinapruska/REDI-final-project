@@ -404,46 +404,26 @@ header.game-title {
         flex-direction: column;
     }
 }
-/* ── CARD LIST (manage view) ─────────────────────────────────── */
-/* TODO: style the list of cards and the "add card" form */
 
+.card-face {
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
 
+.q-text,
+.a-text {
+    overflow-wrap: anywhere;
+}
 
-/* ── THE FLASHCARD (study view) ─────────────────────────────── */
-/*
-   The flip animation is pure CSS — JavaScript only adds or removes
-   a class (e.g. "flipped") on the card element.
+@media (max-width: 400px) {
+    .buttons {
+        width: 100%;
+    }
 
-
-   A flippable card needs three layers:
-
-     .card         sets the width, height, and perspective
-     .card-inner   the element that actually rotates (transform)
-     .card-front   the question side
-     .card-back    the answer side (hidden by default)
-
-   The key CSS properties to research:
-     - transform-style: preserve-3d
-     - backface-visibility: hidden
-     - transform: rotateY(...)
-     - perspective
-
-   Search: "CSS 3D card flip" for examples and explanations.
-*/
-
-
-/* ── BUTTONS ────────────────────────────────────────────────── */
-/* TODO */
-
-
-/* ── RESPONSIVE DESIGN ──────────────────────────────────────── */
-/*
-   Use @media queries so the layout works on small screens too.
-
-   "Mobile-first" means you write styles for small screens first,
-   then use @media (min-width: ...) to adjust for wider screens:
-
-   @media (min-width: 600px) {
-     // styles that only apply on wider screens
-   }
-*/
+    .buttons button {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        font-size: 15px;
+    }
+}
