@@ -3,12 +3,27 @@ console.log("Flashcard app loaded");
 // Array that stores all flashcards
 let deck = [];
 
+// Study session variables
+let studyDeck = [];
+let currentIndex = 0;
+let known = 0;
+let notKnown = 0;
+
 // Get HTML elements
 const questionInput = document.getElementById("questionInput");
 const answerInput = document.getElementById("answerInput");
 const addBtn = document.getElementById("addBtn");
 const questionList = document.getElementById("questionList");
 const count = document.getElementById("count");
+
+// Study session HTML elements
+const card = document.getElementById("card");
+const cardFront = document.getElementById("cardFront");
+const cardBack = document.getElementById("cardBack");
+const answerButtons = document.getElementById("answerButtons");
+const knowBtn = document.getElementById("knowBtn");
+const noIdeaBtn = document.getElementById("noIdeaBtn");
+const score = document.getElementById("score");
 
 // Add a new card to the deck
 function addCard() {
@@ -79,5 +94,144 @@ function renderCardList() {
     count.textContent = deck.length + " cards";
 }
 
+// Start a new study session
+function startStudy() {
+
+    if (deck.length === 0) {
+        alert("Add some flashcards first!");
+        return;
+    }
+
+    // Create a copy of the original deck
+    studyDeck = [...deck];
+
+    // Shuffle the flashcards
+    for (let i = studyDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        const temp = studyDeck[i];
+        studyDeck[i] = studyDeck[j];
+        studyDeck[j] = temp;
+    }
+
+    // Reset the study session
+    currentIndex = 0;
+    known = 0;
+    notKnown = 0;
+
+    score.textContent = "Known: 0 | Not known: 0";
+
+    showCard();
+}
+
+// Display the current flashcard
+function showCard() {
+
+    const currentCard = studyDeck[currentIndex];
+
+    // Reset the card to the question side
+    card.classList.remove("flipped");
+
+    // Display the question and answer
+    cardFront.textContent = currentCard.question;
+    cardBack.textContent = currentCard.answer;
+
+    // Hide the answer buttons
+    answerButtons.classList.add("hidden");
+}
+
+// Flip the flashcard
+function flipCard() {
+
+    if (studyDeck.length === 0) {
+        return;
+    }
+
+    card.classList.toggle("flipped");
+
+    if (card.classList.contains("flipped")) {
+        answerButtons.classList.remove("hidden");
+    } else {
+        answerButtons.classList.add("hidden");
+    }
+}
+
+// Move to the next flashcard
+function nextCard(isKnown) {
+
+    if (currentIndex >= studyDeck.length) {
+        return;
+    }
+
+    if (isKnown === true) {
+        known++;
+    } else {
+        notKnown++;
+    }
+
+    // Update the score
+    score.textContent =
+        "Known: " + known + " | Not known: " + notKnown;
+
+    // Move to the next card
+    currentIndex++;
+
+    if (currentIndex >= studyDeck.length) {
+        showEndScreen();
+    } else {
+        showCard();
+    }
+}
+
+// Finish the study session
+function showEndScreen() {
+
+    alert(
+        "Study session complete!\n" +
+        "Known: " + known + "\n" +
+        "Not known: " + notKnown
+    );
+
+    card.classList.remove("flipped");
+    cardFront.textContent = "Study session complete!";
+    cardBack.textContent = "";
+    answerButtons.classList.add("hidden");
+
+    studyDeck = [];
+}
+
+// Export the flashcards as a JSON file
+function exportDeck() {
+
+    const json = JSON.stringify(deck, null, 2);
+
+    const blob = new Blob([json], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "recall-deck.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
 // Make the Add button work
 addBtn.addEventListener("click", addCard);
+
+card.addEventListener("click", flipCard);
+
+knowBtn.addEventListener("click", function() {
+    nextCard(true);
+});
+
+noIdeaBtn.addEventListener("click", function() {
+    nextCard(false);
+});
