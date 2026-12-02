@@ -29,6 +29,20 @@ const knowBtn = document.getElementById("knowBtn");
 const noIdeaBtn = document.getElementById("noIdeaBtn");
 const score = document.getElementById("score");
 
+// End screen HTML elements
+const manageView = document.getElementById("manageView");
+const studyView = document.getElementById("studyView");
+const endView = document.getElementById("endView");
+
+const finalPercentage = document.getElementById("finalPercentage");
+const finalScore = document.getElementById("finalScore");
+const finalKnown = document.getElementById("finalKnown");
+const finalNotKnown = document.getElementById("finalNotKnown");
+const resultFill = document.getElementById("resultFill");
+
+const restartBtn = document.getElementById("restartBtn");
+const endBackBtn = document.getElementById("endBackBtn");
+
 // NEW: save the deck in the browser so it stays after closing the page
 function saveDeck() {
     localStorage.setItem("deck", JSON.stringify(deck));
@@ -51,10 +65,8 @@ function addCard() {
         question: question,
         answer: answer
     };
-
      // Add the card to the array
     deck.push(newCard);
-    saveDeck();            // NEW: remember the change
     renderCardList();
 
     // Check the array in the console
@@ -103,6 +115,21 @@ function renderCardList() {
     count.textContent = deck.length + " cards";
 }
 
+
+// Save flashcards in the browser
+function saveDeck() {
+    sessionStorage.setItem("recallDeck", JSON.stringify(deck));
+}
+
+// Load saved flashcards
+function loadDeck() {
+    const savedDeck = sessionStorage.getItem("recallDeck");
+
+    if (savedDeck !== null) {
+        deck = JSON.parse(savedDeck);
+    }
+}
+
 // Start a new study session
 function startStudy() {
 
@@ -131,7 +158,10 @@ function startStudy() {
     score.textContent = "Known: 0 | Not known: 0";
 
     showCard();
+    
 }
+
+
 
 // Display the current flashcard
 function showCard() {
@@ -147,7 +177,7 @@ function showCard() {
 
     // Hide the answer buttons
     answerButtons.classList.add("hidden");
-    
+
     // Update the progress counter
     progress.textContent = "Card " + (currentIndex + 1) + " of " + studyDeck.length;
 }
@@ -198,19 +228,41 @@ function nextCard(isKnown) {
 // Finish the study session
 function showEndScreen() {
 
-    alert(
-        "Study session complete!\n" +
-        "Known: " + known + "\n" +
-        "Not known: " + notKnown
-    );
+    // Calculate the total number of cards
+    const total = studyDeck.length;
 
+    // Calculate the percentage
+    const percentage = Math.round((known / total) * 100);
+
+    // Display the final results
+    finalPercentage.textContent = percentage + "%";
+
+    finalScore.textContent =
+        "You remembered " + known + " out of " + total + " cards.";
+
+    finalKnown.textContent = known;
+    finalNotKnown.textContent = notKnown;
+
+    // Update the results bar
+    resultFill.style.width = percentage + "%";
+
+    // Reset the flashcard
     card.classList.remove("flipped");
+
     cardFront.textContent = "Study session complete!";
     cardBack.textContent = "";
+
     answerButtons.classList.add("hidden");
 
+    progress.textContent = "Session complete!";
+
+    // Open the popup dialog
+    endView.showModal();
+
+    // Clear the completed study session
     studyDeck = [];
 }
+
 
 // Export the flashcards as a JSON file
 function exportDeck() {
@@ -255,3 +307,25 @@ document.getElementById("startBtn")
 
 document.getElementById("exportBtn")
     .addEventListener("click", exportDeck);
+
+    // Start another study session
+restartBtn.addEventListener("click", startStudy);
+
+// Study Again button
+restartBtn.addEventListener("click", function() {
+
+    endView.close();
+    startStudy();
+
+});
+
+// Back to Deck button
+endBackBtn.addEventListener("click", function() {
+
+    endView.close();
+
+});
+
+// Load saved flashcards when the page opens
+loadDeck();
+renderCardList();
