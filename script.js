@@ -1,10 +1,7 @@
 console.log("Flashcard app loaded");
 
 // Array that stores all flashcards
-// CHANGED: load the saved cards from the browser (or start empty if none are saved)
-let deck = JSON.parse(localStorage.getItem("deck")) || [];
-
-
+let deck = [];
 
 // Study session variables
 let studyDeck = [];
@@ -43,10 +40,6 @@ const resultFill = document.getElementById("resultFill");
 const restartBtn = document.getElementById("restartBtn");
 const endBackBtn = document.getElementById("endBackBtn");
 
-// NEW: save the deck in the browser so it stays after closing the page
-function saveDeck() {
-    localStorage.setItem("deck", JSON.stringify(deck)); }
-
 // Add a new card to the deck
 function addCard() {
 
@@ -65,8 +58,13 @@ function addCard() {
         question: question,
         answer: answer
     };
-     // Add the card to the array
+    // Add the card to the array
     deck.push(newCard);
+
+    // Save the updated deck
+    saveDeck();
+
+    // Display the updated deck
     renderCardList();
 
     // Check the array in the console
@@ -287,45 +285,41 @@ function exportDeck() {
     URL.revokeObjectURL(url);
 }
 
-// NEW: show the saved cards when the page opens
-renderCardList();
+    // Make the Add button work
+    addBtn.addEventListener("click", addCard);
 
-// Make the Add button work
-addBtn.addEventListener("click", addCard);
+    // Flip the flashcard
+    card.addEventListener("click", flipCard);
 
-card.addEventListener("click", flipCard);
+    // Know it button
+    knowBtn.addEventListener("click", function() {
+        nextCard(true);
+    });
 
-knowBtn.addEventListener("click", function() {
-    nextCard(true);
-});
+    // No idea button
+    noIdeaBtn.addEventListener("click", function() {
+        nextCard(false);
+    });
 
-noIdeaBtn.addEventListener("click", function() {
-    nextCard(false);
-});
-document.getElementById("startBtn")
-    .addEventListener("click", startStudy);
+    // Start Studying button
+    document.getElementById("startBtn")
+        .addEventListener("click", startStudy);
 
-document.getElementById("exportBtn")
-    .addEventListener("click", exportDeck);
+    // Export Deck button
+    document.getElementById("exportBtn")
+        .addEventListener("click", exportDeck);
 
-    // Start another study session
-restartBtn.addEventListener("click", startStudy);
+    // Study Again button
+    restartBtn.addEventListener("click", function() {
+        endView.close();
+        startStudy();
+    });
 
-// Study Again button
-restartBtn.addEventListener("click", function() {
+    // Back to Deck button
+    endBackBtn.addEventListener("click", function() {
+        endView.close();
+    });
 
-    endView.close();
-    startStudy();
-
-});
-
-// Back to Deck button
-endBackBtn.addEventListener("click", function() {
-
-    endView.close();
-
-});
-
-// Load saved flashcards when the page opens
-loadDeck();
-renderCardList();
+    // Load saved flashcards when the page opens
+    loadDeck();
+    renderCardList();
