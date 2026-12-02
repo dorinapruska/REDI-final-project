@@ -15,6 +15,7 @@ const answerInput = document.getElementById("answerInput");
 const addBtn = document.getElementById("addBtn");
 const questionList = document.getElementById("questionList");
 const count = document.getElementById("count");
+const progress = document.getElementById("progress");
 
 // Study session HTML elements
 const card = document.getElementById("card");
@@ -138,6 +139,9 @@ function showCard() {
 
     // Hide the answer buttons
     answerButtons.classList.add("hidden");
+    
+    // Update the progress counter
+    progress.textContent = "Card " + (currentIndex + 1) + " of " + studyDeck.length;
 }
 
 // Flip the flashcard
