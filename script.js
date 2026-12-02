@@ -235,3 +235,8 @@ knowBtn.addEventListener("click", function() {
 noIdeaBtn.addEventListener("click", function() {
     nextCard(false);
 });
+document.getElementById("startBtn")
+    .addEventListener("click", startStudy);
+
+document.getElementById("exportBtn")
+    .addEventListener("click", exportDeck);
