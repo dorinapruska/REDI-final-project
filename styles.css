@@ -326,6 +326,28 @@ header.game-title {
   margin: 0;
   color: var(--soft-text);
 }
+
+@media (max-width: 800px) {
+  header.game-title { padding: 0 20px; }
+  .content h1 { font-size: 26px; }
+  .content p { display: none; }
+
+  .layout { flex-direction: column; overflow-y: auto; }
+  .left { width: 100%; flex: none; border-right: none; border-bottom: 1px solid var(--line); }
+
+  .add-section { flex: none; padding: 20px; }
+  .add-section h2 { margin-bottom: 16px; font-size: 20px; }
+  .add-section label { margin-bottom: 6px; font-size: 15px; }
+  .add-section input { height: 48px; margin-bottom: 14px; font-size: 16px; }
+  .add-section button { height: 48px; font-size: 16px; }
+
+  .list { flex: none; max-height: 320px; padding: 20px; }
+
+  .right { flex: none; padding: 30px 20px; }
+  .card { height: 260px; }
+  .card-face { font-size: 22px; padding: 20px; }
+  .buttons button { width: 140px; }
+}
 /* ── CARD LIST (manage view) ─────────────────────────────────── */
 /* TODO: style the list of cards and the "add card" form */
 
