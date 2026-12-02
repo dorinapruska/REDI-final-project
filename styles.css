@@ -127,7 +127,9 @@ header.game-title {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-
+.add-section input.invalid {
+  border-color: #b3261e;
+}
 .add-section button {
   width: 100%;
   height: min(6.5vh, 52px);
@@ -221,6 +223,11 @@ header.game-title {
   padding: 46px;
   background: var(--very-light-green);
 }
+.progress {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft-text);
+}
 
 /* ========== FLIP CARD ==========
    Flip code taken from your other file (flip-card), using the class
@@ -269,6 +276,7 @@ header.game-title {
   border-radius: 14px;
   -webkit-backface-visibility: hidden;  /* Safari */
   backface-visibility: hidden;
+  box-shadow: 0 20px 40px rgba(12, 85, 55, 0.15);
 }
 
 /* question side */
@@ -290,7 +298,7 @@ header.game-title {
 }
 
 .hidden {
-  display: none;
+  display: none !important; 
 }
 
 .buttons button {
